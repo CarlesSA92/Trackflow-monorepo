@@ -6,9 +6,9 @@ This repository is a real company scenario (TrackFlow), building deliverables th
 
 ---
 
-## Current status of the template
+## Current status
 
-The repository currently provides the **base folder structure and documentation skeleton**, plus the following **implemented deliverables**:
+The repository currently provides the following implementations so far:
 
 | Deliverable | Location | Status |
 |---|---|---|
@@ -20,8 +20,20 @@ The repository currently provides the **base folder structure and documentation 
 | **Architecture proposal** (Hexagonal + FastAPI) | `docs/ARCHITECTURE_PROPOSAL.md` | ✅ Complete |
 | **Incident Analyzer API** — FastAPI backend for CSV incident analysis | `services/api/` | ✅ Complete |
 
-> All previous placeholder text (`CONTEXT.md`, `AGENTS.md`, `company-choice.md`) has been replaced with TrackFlow-specific content.
-
+---
+## Photos of the project
+Website:
+<p align="center">
+<img width="450" alt="image of the website" src="https://github.com/user-attachments/assets/3d888849-1ea8-49b5-aaf9-52e146b4afbf" />
+</p>
+Backoffice:
+<p align="center">
+<img width="450" alt="image of the backoffice dashboard" src="https://github.com/user-attachments/assets/d84e93e3-b640-47e8-ae46-559b353eb058" />
+</p>
+Talent Pipeline Tracker:
+<p align="center">
+<img width="450" alt="image of the talent pipeland tracker" src="https://github.com/user-attachments/assets/60cdfa9d-8632-410a-a045-4ec590c6f191" />
+</p>
 ---
 
 ## Repository structure
@@ -70,16 +82,6 @@ The root `package.json` defines workspaces:
 ```
 
 All UIs share logic from `src/` via the `@trackflow/core` package (barrel exports from `src/index.ts`), using path aliases (`@trackflow/core` → `../../src`) and Next.js `transpilePackages`. No code duplication.
-
----
-
-## How to start
-
-1. **Use this repository as a template** and create your own project repo.
-2. **Clone** your repository (or open it in Codespaces).
-3. **Replace** `CONTEXT.md` with the full context for your assigned company.
-4. **Review** each top-level folder `README.md` to understand intended responsibilities (`uis/`, `services/`, `data/`, `skills/`, etc.).
-5. **Start implementing** milestone deliverables in `uis/` and `services/`, reusing `packages/shared/` and `data/` as needed.
 
 ---
 
@@ -229,22 +231,6 @@ Uses a built-in Next.js Route Handler proxy (`/api/auth-proxy/*`) to avoid CORS 
 
 ---
 
-## How to open in Codespaces
-
-Each service is available at a unique HTTPS URL:
-
-| Service | Port | Codespaces URL pattern |
-|---|---|---|
-| FastAPI Backend | 8000 | `https://<codespace-name>-8000.app.github.dev` |
-| Website | 3000 | `https://<codespace-name>-3000.app.github.dev` |
-| Backoffice | 3001 | `https://<codespace-name>-3001.app.github.dev` |
-| Talent Pipeline | 3002 | `https://<codespace-name>-3002.app.github.dev` |
-
-> 💡 In the VS Code **Ports** tab you can see the exact public URLs and change port visibility from *Private* to *Public* if needed.
-> The backoffice package explicitly uses port 3001. In Docker Compose, the website, backoffice, and Talent Pipeline run together on ports 3000, 3001, and 3002.
-
----
-
 ## Key conventions
 
 - **Zero duplication**: All shared logic lives in `src/` (`@trackflow/core`). UIs import from there, never copy code.
@@ -253,21 +239,5 @@ Each service is available at a unique HTTPS URL:
 - **transpilePackages**: Each `next.config.ts` includes `transpilePackages: ["@trackflow/core"]` for server-side bundling.
 
 ---
-
-## Milestones (reference)
-
-| Milestone | Focus        | Typical deliverables                        |
-| --------- | ------------ | ------------------------------------------- |
-| 0         | Prework      | Environment setup, first prompts            |
-| 1         | Web          | Corporate website, forms, SEO               |
-| 2         | Programming  | Business logic, scoring, calculations       |
-| 3         | AI-driven UI | AI-generated interfaces                     |
-| 4         | Next.js      | Portals, loyalty app, operations UI         |
-| 5         | Backend      | Central API (locations, menus, sales, etc.) |
-| 6         | Telemetry    | Data pipeline, dashboards                   |
-| 7         | RAG & Memory | Semantic knowledge base, search             |
-| 8         | Agents       | Support, onboarding, training agents        |
-| 9         | Workflows    | n8n automations                             |
-| 10        | Real-time    | Live dashboards, alerts, streaming          |
 
 
