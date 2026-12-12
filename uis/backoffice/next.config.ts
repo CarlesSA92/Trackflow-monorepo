@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/api/incidents/:path*", destination: `${apiTarget}/api/incidents/:path*` },
       { source: "/api/reporting/:path*", destination: `${apiTarget}/reporting/:path*` },
+      { source: "/api/agent/chat/ws/:path*", destination: `${apiTarget}/agent/chat/ws/:path*` },
       { source: "/api/:path*", destination: `${apiTarget}/:path*` },
       { source: "/auth/:path*", destination: `${apiTarget}/auth/:path*` },
       { source: "/users/:path*", destination: `${apiTarget}/users/:path*` },

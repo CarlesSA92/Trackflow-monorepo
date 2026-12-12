@@ -36,8 +36,9 @@ services:
       - NEXT_PUBLIC_API_PORT=8000
       - NEXT_PUBLIC_TALENT_PIPELINE_URL=http://localhost:3002
       - AUTH_API_BASE=http://api:8000
-      # Browser-side WebSocket URL: use the published host port, not Docker DNS `api`.
-      - NEXT_PUBLIC_API_WS_URL=${NEXT_PUBLIC_API_WS_URL:-ws://localhost:8000}
+      # Browser-side WebSocket URL: defaults to current origin + /api if not set
+      # For Codespaces: leave empty to use automatic origin detection
+      - NEXT_PUBLIC_API_WS_URL=
       # Ruta relativa: el rewrite de next.config.ts proxyea /telemetry → API interna
       - NEXT_PUBLIC_TELEMETRY_ENDPOINT=/telemetry/events
     networks:
@@ -72,6 +73,9 @@ services:
     depends_on:
       - redis
       - qdrant
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
     networks:
       - trackflow-net
 

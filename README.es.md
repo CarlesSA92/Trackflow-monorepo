@@ -1,27 +1,14 @@
-# Proyecto de Compañía - Ingeniería de IA — Plantilla para estudiantes
-
-[![4Geeks Academy](https://img.shields.io/badge/4Geeks-Academy-blue)](https://4geeksacademy.com)
-[![AI Engineering](https://img.shields.io/badge/track-AI%20Engineering-green)](https://4geeksacademy.com/es/programas-de-carrera/ingenieria-ia)
-
-_Plantilla base para proyectos transversales del Programa de Carrera en Ingeniería de IA — 4Geeks Academy._
-
-_Las instrucciones están [disponibles en inglés](./README.md)._
-
----
+# TrackFlow - Proyecto de Ingeniería de IA
 
 ## Propósito
 
-Este repositorio es la **plantilla de inicio** para los proyectos transversales. Trabajarás con escenarios de empresas reales (Brasaland, TrackFlow, Nexova) construyendo entregables que se corresponden con los hitos del curso (Web, Programación, Backend, Telemetría, RAG, Agentes, Workflows, Tiempo real).
-
-- Crea una plantilla a partir de este repositorio.
-- Reemplaza el `CONTEXT.md` placeholder por el contexto de tu empresa asignada.
-- Usa `skills/` y los `README.md` por carpeta como guía de trabajo.
+Este repositorio es un escenario de una empresa real (TrackFlow) para desarrollar entregables alineados con los hitos del curso (Web, Programación, Backend, Telemetría, RAG, Agentes, Workflows y Tiempo real).
 
 ---
 
-## Estado actual de la plantilla
+## Estado actual
 
-Actualmente el repositorio ofrece una **estructura base de carpetas y documentación**, más los siguientes **entregables implementados**:
+El repositorio proporciona actualmente las siguientes implementaciones:
 
 | Entregable | Ubicación | Estado |
 |---|---|---|
@@ -33,8 +20,20 @@ Actualmente el repositorio ofrece una **estructura base de carpetas y documentac
 | **Propuesta de arquitectura** (Hexagonal + FastAPI) | `docs/ARCHITECTURE_PROPOSAL.md` | ✅ Completado |
 | **Incident Analyzer API** — Backend FastAPI para análisis CSV de incidencias | `services/api/` | ✅ Completado |
 
-> Todos los archivos placeholder anteriores (`CONTEXT.md`, `AGENTS.md`, `company-choice.md`) han sido reemplazados con contenido específico de TrackFlow.
-
+---
+## Fotos del proyecto
+Sitio web:
+<p align="center">
+<img width="450" alt="image of the website" src="https://github.com/user-attachments/assets/3d888849-1ea8-49b5-aaf9-52e146b4afbf" />
+</p>
+Backoffice:
+<p align="center">
+<img width="450" alt="image of the backoffice dashboard" src="https://github.com/user-attachments/assets/d84e93e3-b640-47e8-ae46-559b353eb058" />
+</p>
+Talent Pipeline Tracker:
+<p align="center">
+<img width="450" alt="image of the talent pipeland tracker" src="https://github.com/user-attachments/assets/60cdfa9d-8632-410a-a045-4ec590c6f191" />
+</p>
 ---
 
 ## Estructura del repositorio
@@ -83,16 +82,6 @@ El `package.json` raíz define los workspaces:
 ```
 
 Todas las UIs comparten lógica desde `src/` mediante el paquete `@trackflow/core` (exports desde `src/index.ts`), usando alias de ruta (`@trackflow/core` → `../../src`) y `transpilePackages` en Next.js. Sin duplicación de código.
-
----
-
-## Cómo empezar
-
-1. **Usa este repositorio como plantilla** y crea tu propio repo de proyecto.
-2. **Clona** tu repositorio (o ábrelo en Codespaces).
-3. **Reemplaza** `CONTEXT.md` con el contexto completo de tu empresa asignada.
-4. **Revisa** los `README.md` de cada carpeta raíz para entender responsabilidades (`uis/`, `services/`, `data/`, `skills/`, etc.).
-5. **Empieza a implementar** entregables por hito en `uis/` y `services/`, reutilizando `packages/shared/` y `data/` según corresponda.
 
 ---
 
@@ -246,10 +235,10 @@ Cada servicio está disponible en una URL HTTPS única:
 
 | Servicio | Puerto | Patrón de URL en Codespaces |
 |---|---|---|
-| Backend FastAPI | 8000 | `https://<codespace>-8000.app.github.dev` |
-| Website | 3000 | `https://<codespace>-3000.app.github.dev` |
-| Backoffice | 3000 | `https://<codespace>-3001.app.github.dev` |
-| Talent Pipeline | 3002 | `https://<codespace>-3002.app.github.dev` |
+| Backend FastAPI | 8000 | `https://<codespace-name>-8000.app.github.dev` |
+| Website | 3000 | `https://<codespace-name>-3000.app.github.dev` |
+| Backoffice | 3001 | `https://<codespace-name>-3001.app.github.dev` |
+| Talent Pipeline | 3002 | `https://<codespace-name>-3002.app.github.dev` |
 
 > 💡 En la pestaña **Ports** de VS Code puedes ver las URLs públicas exactas y cambiar la visibilidad de *Privado* a *Público* si es necesario.
 > El paquete del backoffice usa explícitamente el puerto 3001. En Docker Compose, web corporativa, backoffice y Talent Pipeline funcionan juntos en los puertos 3000, 3001 y 3002.
@@ -280,20 +269,3 @@ Cada servicio está disponible en una URL HTTPS única:
 | 8    | Agentes       | Agentes de soporte, onboarding, formación        |
 | 9    | Workflows     | Automatizaciones con n8n                         |
 | 10   | Tiempo real   | Dashboards en vivo, alertas, streaming           |
-
----
-
-## Enlaces
-
-- [4Geeks Academy — Ingeniería de IA](https://4geeksacademy.com/es/programas-de-carrera/ingenieria-ia)
-- [Cómo empezar un proyecto de código](https://4geeks.com/lesson/how-to-start-a-project)
-
----
-
-## Contribuidores
-
-Esta plantilla fue creada como parte del Programa de Carrera de Ingeniería de IA de 4Geeks Academy por [@marcogonzalo](https://www.linkedin.com/in/marcogonzalo) y [@alezanchezr](https://x.com/alesanchezr), junto a otros muchos colaboradores. Descubre más sobre nuestro [Curso de Ingeniería de IA](https://4geeksacademy.com/es/programas-de-carrera/ingenieria-ia) y sobre [otros cursos](https://4geeksacademy.com/es/comparar-programas).
-
-Puedes encontrar otras plantillas y recursos similares en la [página de GitHub de 4Geeks Academy](https://github.com/4geeksacademy).
-
-_Esta plantilla la mantiene 4Geeks Academy para el track de Ingeniería de IA. Uso exclusivo del programa._

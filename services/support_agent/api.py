@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .runtime import AgentRunError, AgentRuntime
 from .rate_limit import enforce_agent_rate_limit
+from .tools import IncidentTool, InventoryTool
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Support Agent"])
@@ -24,9 +25,16 @@ def default_state_dir() -> Path:
 
 @asynccontextmanager
 async def agent_lifespan(app: FastAPI):
+    # Use default tools if no MCP server is configured
+    mcp_url = os.getenv("SUPPORT_AGENT_MCP_URL")
+    incident_fn = None if mcp_url else IncidentTool()
+    inventory_fn = None if mcp_url else InventoryTool()
+    
     runtime = AgentRuntime(
         getattr(app.state, "support_agent_state_dir", default_state_dir()),
-        mcp_server_url=os.getenv("SUPPORT_AGENT_MCP_URL"),
+        mcp_server_url=mcp_url,
+        incident_fn=incident_fn,
+        inventory_fn=inventory_fn,
     )
     app.state.support_agent = runtime
     try:

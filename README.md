@@ -239,5 +239,3 @@ Uses a built-in Next.js Route Handler proxy (`/api/auth-proxy/*`) to avoid CORS 
 - **transpilePackages**: Each `next.config.ts` includes `transpilePackages: ["@trackflow/core"]` for server-side bundling.
 
 ---
-
-
